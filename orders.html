@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My orders — Marmalade Cafe Bengaluru</title>
+  <meta name="description" content="Every Marmalade order in ₹, saved in SQLite. Track live kitchen progress and reorder in one tap.">
+  <meta name="theme-color" content="#FBF6EC">
+  <link rel="icon" href="assets/cafe/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/cafe/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/cafe/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="styles.css?v=3">
+</head>
+<body class="page-orders">
+
+  <a class="skip-link" href="#ordersList">Skip to your orders</a>
+
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8 8 0 0 1-8.5 8L6 21l1.2-4A8 8 0 1 1 21 11.5Z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3 6.3 7 .9-5.1 4.8 1.3 6.9-6.2-3.4L5.8 21l1.3-6.9L2 9.2l7-.9L12 2Z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.7M20 4v7h-7"/></symbol>
+  </svg>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html" aria-label="Marmalade home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#E96A3A"/><circle cx="20" cy="20" r="12.5" fill="#F6C453"/><g stroke="#E96A3A" stroke-width="2.2" stroke-linecap="round"><path d="M20 10v20M10 20h20M13 13l14 14M27 13 13 27"/></g><circle cx="20" cy="20" r="2.4" fill="#FBF6EC"/></svg>
+        </span>
+        <span class="brand-name">marmalade<span>.</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="chat.html">Chat &amp; order</a>
+        <a class="is-active" href="orders.html">My orders</a>
+        <a href="sales.html">Cafe HQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="open-pill"><span class="pulse-dot"></span> Open till 9</span>
+        <button class="btn btn--primary btn--small" onclick="window.MARMALADE.cart.openDrawer()" aria-label="Open Tray">🧺 Tray</button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+          <svg class="icon"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+      <a href="index.html">Home</a>
+      <a href="chat.html">Chat &amp; order</a>
+      <a class="is-active" href="orders.html">My orders</a>
+      <a href="sales.html">Cafe HQ</a>
+    </nav>
+  </header>
+
+  <main class="orders-page">
+    <section class="container orders-hero reveal">
+      <div class="orders-hero__copy">
+        <p class="eyebrow"><span class="spark">✳</span> Tracked via this browser</p>
+        <h1>Every order,<br><em>saved like a memory.</em></h1>
+        <p class="lede">Automatically linked to your browser cookie — track live updates from Cafe HQ and reorder your favourites in one tap.</p>
+        <a class="btn btn--primary" href="chat.html">Start a new order <svg class="icon"><use href="#i-chat"/></svg></a>
+      </div>
+      <div class="orders-summary" id="ordersSummary">
+        <div class="summary-card summary-card--peach">
+          <span class="summary-icon"><svg class="icon"><use href="#i-bag"/></svg></span>
+          <strong id="summaryOrders">—</strong>
+          <span>orders placed</span>
+        </div>
+        <div class="summary-card summary-card--sage">
+          <span class="summary-icon"><svg class="icon"><use href="#i-heart"/></svg></span>
+          <strong id="summaryTreats">—</strong>
+          <span>items ordered</span>
+        </div>
+        <div class="summary-card summary-card--butter">
+          <span class="summary-icon"><svg class="icon"><use href="#i-star"/></svg></span>
+          <strong id="summaryFavourite">—</strong>
+          <span>your usual</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="container orders-section">
+      <div class="orders-toolbar reveal">
+        <div class="filter-row" id="orderFilters" aria-label="Filter orders">
+          <button class="filter-chip is-active" data-status="all">All orders</button>
+          <button class="filter-chip" data-status="active">In progress</button>
+          <button class="filter-chip" data-status="completed">Completed</button>
+        </div>
+        <button class="text-link" id="refreshOrders" type="button">
+          <svg class="icon"><use href="#i-refresh"/></svg> Refresh
+        </button>
+      </div>
+
+      <div class="orders-list" id="ordersList" aria-live="polite">
+        <div class="orders-loading">Finding your receipts…</div>
+      </div>
+    </section>
+
+    <section class="container reorder-banner reveal">
+      <div class="reorder-banner__inner">
+        <div class="reorder-illustration" aria-hidden="true">☕<span>✳</span>🫖</div>
+        <div>
+          <p class="eyebrow eyebrow--light"><span class="spark">✳</span> Same time tomorrow?</p>
+          <h2>Your usual is only<br><em>a chat away.</em></h2>
+        </div>
+        <a class="btn btn--cream" href="chat.html">Order with Nib <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer site-footer--compact">
+    <div class="container footer-bottom">
+      <span>© 2026 Marmalade Cafe, Bengaluru. All crumbs reserved.</span>
+      <span class="footer-mini-links"><a href="index.html">Home</a><a href="chat.html">Chat &amp; order</a><a href="sales.html">Cafe HQ</a></span>
+    </div>
+  </footer>
+
+  <script src="menu-data.js?v=3"></script>
+  <script src="app.js?v=3"></script>
+  <script src="orders.js?v=3"></script>
+</body>
+</html>

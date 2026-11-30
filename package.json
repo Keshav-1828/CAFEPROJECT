@@ -1,0 +1,14 @@
+{
+  "name": "marmalade-cafe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Marmalade - a cozy cafe with a chat ordering bot, order history and a live sales dashboard.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat &amp; order — Marmalade Cafe Bengaluru</title>
+  <meta name="description" content="Tell Nib (powered by local Ollama) what sounds good. Build a tray in ₹, place orders, and track every order live.">
+  <meta name="theme-color" content="#FBF6EC">
+  <link rel="icon" href="assets/cafe/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/cafe/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/cafe/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="styles.css?v=3">
+</head>
+<body class="page-chat">
+
+  <a class="skip-link" href="#chatLog">Skip to the chat</a>
+
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8 8 0 0 1-8.5 8L6 21l1.2-4A8 8 0 1 1 21 11.5Z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3 6.3 7 .9-5.1 4.8 1.3 6.9-6.2-3.4L5.8 21l1.3-6.9L2 9.2l7-.9L12 2Z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m3 11 18-8-7 18-3-7-8-3Z"/><path d="m11 14 4-4"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.7M20 4v7h-7"/></symbol>
+  </svg>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html" aria-label="Marmalade home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#E96A3A"/><circle cx="20" cy="20" r="12.5" fill="#F6C453"/><g stroke="#E96A3A" stroke-width="2.2" stroke-linecap="round"><path d="M20 10v20M10 20h20M13 13l14 14M27 13 13 27"/></g><circle cx="20" cy="20" r="2.4" fill="#FBF6EC"/></svg>
+        </span>
+        <span class="brand-name">marmalade<span>.</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a class="is-active" href="chat.html">Chat &amp; order</a>
+        <a href="orders.html">My orders</a>
+        <a href="sales.html">Cafe HQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="open-pill"><span class="pulse-dot"></span> Open till 9</span>
+        <a class="btn btn--ink btn--small" href="orders.html">My orders <svg class="icon"><use href="#i-arrow"/></svg></a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+          <svg class="icon"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+      <a href="index.html">Home</a>
+      <a class="is-active" href="chat.html">Chat &amp; order</a>
+      <a href="orders.html">My orders</a>
+      <a href="sales.html">Cafe HQ</a>
+    </nav>
+  </header>
+
+  <main class="chat-page">
+    <div class="container chat-heading reveal">
+      <div>
+        <p class="eyebrow"><span class="spark">✳</span> Chat to order · AI Concierge</p>
+        <h1>Meet Nib, your <em>tiny</em><br>cafe concierge.</h1>
+        <p class="lede">Tell Nib what sounds good, build your tray in ₹, and connect a persistent Gemini API key for full AI thinking mode.</p>
+      </div>
+      <div class="chat-heading__note">
+        <span class="hand-note">smart cafe ordering.<br>optional AI thinking.</span>
+        <span class="note-star">✳</span>
+      </div>
+    </div>
+
+    <div class="container order-app">
+
+      <aside class="menu-rail" id="menuRail" aria-label="Today's menu">
+        <div class="rail-head">
+          <div>
+            <span class="rail-kicker">Today's menu</span>
+            <h2>Pick a little something</h2>
+          </div>
+          <span class="rail-count" id="railCount">12 things</span>
+        </div>
+        <div class="category-chips" id="chatCategories">
+          <button class="filter-chip is-active" data-category="All">All</button>
+          <button class="filter-chip" data-category="Coffee">Coffee</button>
+          <button class="filter-chip" data-category="Chai &amp; Coolers">Chai &amp; Coolers</button>
+          <button class="filter-chip" data-category="Bakery">Bakery</button>
+          <button class="filter-chip" data-category="All-day">All-day</button>
+        </div>
+        <div class="rail-menu" id="railMenu">
+          <div class="rail-loading">Warming up the menu…</div>
+        </div>
+        <div class="rail-foot">
+          <span class="rail-foot__icon">☕</span>
+          <p>Ask Nib what's still warm from the oven.</p>
+        </div>
+      </aside>
+
+      <section class="chat-card" aria-label="Chat with Nib">
+        <header class="chat-card__head">
+          <div class="nib-avatar nib-avatar--small" aria-hidden="true">
+            <svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="#F6C453"/><path d="M17 28c1.5-2 4-2 5.5 0M37.5 28c1.5-2 4-2 5.5 0" stroke="#2A211B" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M23 37c2 3 4.5 4.5 7 4.5s5-1.5 7-4.5" stroke="#2A211B" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M18 18c2-4 6-6 12-6" stroke="#E96A3A" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M42 16c-1.5-3-4-4.5-7-5" stroke="#E96A3A" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="21" cy="33" r="2.6" fill="#E9B8A9" opacity=".8"/><circle cx="39" cy="33" r="2.6" fill="#E9B8A9" opacity=".8"/></svg>
+          </div>
+          <div class="chat-card__who">
+            <strong>Nib <span class="bot-badge" id="botModeBadge">smart menu</span></strong>
+            <span id="ollamaStatus"><span class="online-dot"></span> checking AI connection…</span>
+          </div>
+          <select class="model-select" id="ollamaModelSelect" aria-label="Select local Ollama model" title="Local Ollama model"></select>
+          <button class="btn btn--outline btn--small" id="chatApiKeyBtn" type="button" title="Configure Gemini API Key for AI Thinking" style="padding: 6px 12px; font-size: 0.78rem; white-space: nowrap;">
+            🔑 API Key
+          </button>
+          <button class="icon-btn" id="clearChat" title="Start a fresh chat" aria-label="Start a fresh chat">
+            <svg class="icon"><use href="#i-refresh"/></svg>
+          </button>
+        </header>
+
+        <div class="chat-log" id="chatLog" aria-live="polite" aria-label="Conversation with Nib">
+          <div class="chat-loading">Nib is wiping down the counter…</div>
+        </div>
+
+        <div class="quick-replies" id="quickReplies" aria-label="Quick replies"></div>
+
+        <form class="chat-form" id="chatForm">
+          <button class="icon-btn chat-form__menu" type="button" id="showMenu" aria-label="Show the menu">
+            <svg class="icon"><use href="#i-menu"/></svg>
+          </button>
+          <input id="chatInput" type="text" placeholder="Tell Nib what sounds good…" autocomplete="off" maxlength="240" aria-label="Message Nib">
+          <button class="send-btn" type="submit" aria-label="Send message">
+            <svg class="icon"><use href="#i-send"/></svg>
+          </button>
+        </form>
+        <p class="chat-hint">Try “two masala chais and an elaichi bun” or “what's good today?”</p>
+      </section>
+
+      <aside class="order-tray" aria-label="Your tray">
+        <div class="tray-head">
+          <div>
+            <span class="rail-kicker">Your order</span>
+            <h2>Your tray</h2>
+          </div>
+          <span class="tray-count" id="trayCount">0 items</span>
+        </div>
+
+        <div class="tray-empty" id="trayEmpty">
+          <div class="empty-illustration" aria-hidden="true">
+            <span>🥐</span><span>☕</span><span>🫖</span>
+          </div>
+          <strong>Nothing in here yet</strong>
+          <p>Add something from the menu or tell Nib what you fancy.</p>
+        </div>
+
+        <div class="tray-items" id="trayItems"></div>
+
+        <div class="tray-checkout" id="trayCheckout">
+          <div class="segmented" role="group" aria-label="Order type">
+            <button class="is-active" data-order-type="dine-in" type="button">Dine in</button>
+            <button data-order-type="takeaway" type="button">Takeaway</button>
+          </div>
+
+          <label class="field">
+            <span>Name on the cup</span>
+            <input id="customerName" type="text" maxlength="40" placeholder="Aarav, Diya…" autocomplete="given-name">
+          </label>
+
+          <label class="field">
+            <span>Anything else? <em>optional</em></span>
+            <input id="orderNote" type="text" maxlength="160" placeholder="Less sugar, oat milk, extra chutney…">
+          </label>
+
+          <div class="tray-totals">
+            <div><span>Subtotal</span><span id="subtotal">₹0</span></div>
+            <div><span><span id="taxLabel">GST 5%</span></span><span id="tax">₹0</span></div>
+            <div class="tray-total"><span>Total</span><span id="total">₹0</span></div>
+          </div>
+
+          <button class="btn btn--primary btn--wide" id="placeOrder" type="button" disabled>
+            Place order <svg class="icon"><use href="#i-arrow"/></svg>
+          </button>
+          <p class="tray-secure"><svg class="icon"><use href="#i-check"/></svg> Saved &amp; synced across orders and Cafe HQ.</p>
+        </div>
+
+        <div class="tray-recent" id="trayRecent"></div>
+      </aside>
+
+    </div>
+
+    <section class="container after-chat reveal">
+      <div class="after-chat__card">
+        <div>
+          <p class="eyebrow"><span class="spark">✳</span> A little note</p>
+          <h2>One tray, then another.<br><em>We'll keep up.</em></h2>
+        </div>
+        <p>Marmalade is made for second kaapis and extra elaichi buns. Place a new order whenever the mood strikes — Nib will keep every receipt in <a href="orders.html">your order history</a>.</p>
+        <a class="btn btn--outline" href="orders.html">See all my orders <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer site-footer--compact">
+    <div class="container footer-bottom">
+      <span>© 2026 Marmalade Cafe, Bengaluru. All crumbs reserved.</span>
+      <span class="footer-mini-links"><a href="index.html">Home</a><a href="orders.html">My orders</a><a href="sales.html">Cafe HQ</a></span>
+    </div>
+  </footer>
+
+  <script src="menu-data.js?v=3"></script>
+  <script src="app.js?v=3"></script>
+  <script src="chat.js?v=3"></script>
+</body>
+</html>
